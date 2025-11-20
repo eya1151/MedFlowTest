@@ -262,3 +262,11 @@ MAILTRAP_USER = os.getenv("MAILTRAP_USER")
 MAILTRAP_PASSWORD = os.getenv("MAILTRAP_PASSWORD")
 MAILTRAP_FROM_EMAIL = os.getenv("MAILTRAP_FROM_EMAIL")
 MAILTRAP_ENABLED = True  # pour activer/désactiver facilement
+
+CELERY_BROKER_URL = "redis://localhost:6379/0"
+CELERY_RESULT_BACKEND = "redis://localhost:6379/1"
+
+CELERY_ACCEPT_CONTENT = ["json"]
+CELERY_TASK_SERIALIZER = "json"
+CELERY_RESULT_SERIALIZER = "json"
+CELERY_TIMEZONE = "Africa/Tunis"
