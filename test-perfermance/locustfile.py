@@ -40,7 +40,7 @@ class MedFlowUser(HttpUser):
     def on_start(self):
         """Login SUPERADMIN pour récupérer le token JWT."""
         res = self.client.post(
-            "api/auth/super-login/",
+            "/api/auth/super-login/",
             json={
                 "email": "superadmin@example.com", 
                 "password": "string",             
@@ -63,7 +63,7 @@ class MedFlowUser(HttpUser):
     def test_login(self):
         """Test simple du login superadmin (charge sur l’auth)."""
         self.client.post(
-            "api/auth/super-login/",
+            "/api/auth/super-login/",
             json={
                 "email": "superadmin@example.com",
                 "password": "string",
@@ -90,7 +90,7 @@ class MedFlowUser(HttpUser):
         }
 
         res = self.client.post(
-            "api/clinics/",
+            "/api/clinics/",
             json=payload,
             headers=self.headers,
         )
@@ -110,7 +110,7 @@ class MedFlowUser(HttpUser):
         email = rand_email("doctor")
 
         res_doc = self.client.post(
-            "api/doctors/",
+            "/api/doctors/",
             json={
                 "email": email,
                 "full_name": "Dr Perf " + rand_slug(4),
@@ -135,7 +135,7 @@ class MedFlowUser(HttpUser):
     def create_receptionist(self):
         """
         Création d’un réceptionniste via ReceptionistCreateUpdateSerializer.
-        → POST /api/receptionists/
+        → POST //api/receptionists/
         """
         email = rand_email("recep")
 
@@ -148,7 +148,7 @@ class MedFlowUser(HttpUser):
         }
 
         res = self.client.post(
-            "api/receptionists/",
+            "/api/receptionists/",
             json=payload,
             headers=self.headers,
         )
@@ -162,7 +162,7 @@ class MedFlowUser(HttpUser):
     def create_patient(self):
         """
         Création d’un patient via PatientCreateUpdateSerializer.
-        → POST /api/patients/
+        → POST //api/patients/
         """
         email = rand_email("patient")
 
@@ -186,7 +186,7 @@ class MedFlowUser(HttpUser):
         }
 
         res = self.client.post(
-            "api/patients/",
+            "/api/patients/",
             json=payload,
             headers=self.headers,
         )
@@ -200,7 +200,7 @@ class MedFlowUser(HttpUser):
     def create_consultation(self):
         """
         Création d’une consultation via ConsultationCreateUpdateSerializer.
-        → POST /api/consultations/
+        → POST //api/consultations/
         """
         payload = {
             "date": "2025-01-15",
@@ -215,7 +215,7 @@ class MedFlowUser(HttpUser):
         }
 
         res = self.client.post(
-            "api/consultations/",
+            "/api/consultations/",
             json=payload,
             headers=self.headers,
         )
@@ -229,7 +229,7 @@ class MedFlowUser(HttpUser):
     def create_doctor_schedule(self):
         """
         Test création d’un DoctorSchedule.
-        → POST /api/doctor-schedules/
+        → POST //api/doctor-schedules/
         """
         payload = {
             "doctor": DOCTOR_ID,
@@ -241,7 +241,7 @@ class MedFlowUser(HttpUser):
         }
 
         res = self.client.post(
-            "api/doctor-schedules/",
+            "/api/doctor-schedules/",
             json=payload,
             headers=self.headers,
         )
