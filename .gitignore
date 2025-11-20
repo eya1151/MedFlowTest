@@ -1,0 +1,61 @@
+# --- Environnement virtuel ---
+venv/
+my_env/
+.env/
+*.env
+
+# --- Fichiers Python compilés ---
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.log
+
+# --- Base de données locale ---
+db.sqlite3
+
+# --- Fichiers système ---
+.DS_Store
+Thumbs.db
+
+# --- VSCode / PyCharm ---
+.vscode/
+.idea/
+
+# --- Fichiers générés par Django ---
+staticfiles/
+media/
+*.pot
+*.mo
+
+# --- Dossiers temporaires ---
+tmp/
+*.bak
+*.swp
+*.tmp
+*.~*
+
+# --- Tests / Coverage ---
+.coverage
+htmlcov/
+.tox/
+nosetests.xml
+coverage.xml
+pytest_cache/
+
+# --- Dépendances ---
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# --- Docker / CI ---
+*.pid
+docker-compose.override.yml
+*.lock
+.env.local
+
+# --- MongoDB dumps ---
+dump/
+*.bson
+*.json
